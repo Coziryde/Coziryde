@@ -95,6 +95,48 @@ async function initializeDatabase() {
         console.log("Existing accounts checked for database migration.");
     }
 
+
+    // Store rides published by drivers.
+    await run(`
+        CREATE TABLE IF NOT EXISTS rides (
+            id TEXT PRIMARY KEY,
+            driver_id TEXT NOT NULL,
+            pickup TEXT NOT NULL,
+            destination TEXT NOT NULL,
+            travel_date TEXT NOT NULL,
+            travel_time TEXT NOT NULL,
+            available_seats INTEGER NOT NULL,
+            total_seats INTEGER NOT NULL,
+            price_per_seat REAL NOT NULL DEFAULT 0,
+            distance_km REAL,
+            duration_minutes INTEGER,
+            notes TEXT DEFAULT '',
+            status TEXT NOT NULL DEFAULT 'open',
+            created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+            FOREIGN KEY (driver_id) REFERENCES users(id)
+        )
+    `);
+
+    // Store passenger requests for published rides.
+    await run(`
+        CREATE TABLE IF NOT EXISTS ride_requests (
+            id TEXT PRIMARY KEY,
+            ride_id TEXT NOT NULL,
+            passenger_id TEXT NOT NULL,
+            seats_requested INTEGER NOT NULL DEFAULT 1,
+            message TEXT DEFAULT '',
+            status TEXT NOT NULL DEFAULT 'pending',
+            created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+            FOREIGN KEY (ride_id) REFERENCES rides(id),
+            FOREIGN KEY (passenger_id) REFERENCES users(id),
+            UNIQUE (ride_id, passenger_id)
+        )
+    `);
+
+    await run(`CREATE INDEX IF NOT EXISTS idx_rides_date ON rides(travel_date)`);
+    await run(`CREATE INDEX IF NOT EXISTS idx_rides_route ON rides(pickup, destination)`);
+    await run(`CREATE INDEX IF NOT EXISTS idx_requests_ride ON ride_requests(ride_id)`);
+
     console.log("SQLite database is ready.");
 }
 

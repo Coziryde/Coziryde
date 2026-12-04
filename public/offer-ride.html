@@ -13,6 +13,7 @@
 
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
     <link rel="stylesheet" href="map.css">
+    <link rel="stylesheet" href="rides.css">
 </head>
 <body>
 
@@ -93,6 +94,35 @@
             </div>
 
         </section>
+
+        <section class="ride-tools">
+            <h2>Publish your ride</h2>
+            <p>Add your travel details so passengers going your way can find you.</p>
+            <form id="offerRideForm">
+                <div class="ride-form-grid">
+                    <label>Travel date
+                        <input id="travelDate" type="date" required>
+                    </label>
+                    <label>Departure time
+                        <input id="travelTime" type="time" required>
+                    </label>
+                    <label>Available seats
+                        <input id="seats" type="number" min="1" max="8" value="3" required>
+                    </label>
+                    <label>Price per seat (₹)
+                        <input id="pricePerSeat" type="number" min="0" max="100000" value="0" required>
+                    </label>
+                </div>
+                <label class="full-label">Additional note (optional)
+                    <textarea id="rideNotes" rows="3" maxlength="500" placeholder="Any details passengers should know?"></textarea>
+                </label>
+                <button type="submit" id="publishRideBtn">Publish my ride</button>
+                <p id="publishMessage" class="ride-message"></p>
+            </form>
+            <h2 class="subsection-title">Rides you have published</h2>
+            <div id="myRides" class="ride-results"></div>
+        </section>
+
     </main>
 
     <footer class="map-footer">
@@ -102,6 +132,7 @@
 
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script src="map.js"></script>
+    <script src="rides.js"></script>
 
 </body>
 </html>

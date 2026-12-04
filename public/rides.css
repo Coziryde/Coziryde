@@ -1,0 +1,75 @@
+
+/* Ride publishing and search sections */
+.ride-tools {
+    width: min(100% - 36px, 1050px);
+    margin: 34px auto 70px;
+    padding: 30px;
+    border: 1px solid rgba(255,255,255,.65);
+    border-radius: 22px;
+    background: rgba(240,250,247,.94);
+    box-shadow: 0 16px 45px rgba(15,55,57,.10);
+}
+.ride-tools h2 {
+    margin: 0 0 8px;
+    color: #174b50;
+    font-family: Manrope, sans-serif;
+}
+.ride-tools > p { color: #607476; margin: 0 0 22px; }
+.ride-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin: 18px 0;
+}
+.ride-tools label {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    color: #28565a;
+    font-weight: 700;
+    font-size: 14px;
+}
+.ride-tools input, .ride-tools textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px 14px;
+    border: 1px solid #c8dcda;
+    border-radius: 10px;
+    background: #fff;
+    color: #193f42;
+    font: 500 15px "DM Sans", sans-serif;
+}
+.ride-tools input:focus, .ride-tools textarea:focus {
+    outline: 2px solid rgba(233,156,120,.55);
+    border-color: #e99c78;
+}
+.full-label { margin: 14px 0 18px; }
+.ride-tools button {
+    border: 0;
+    border-radius: 10px;
+    padding: 13px 20px;
+    background: #174f52;
+    color: white;
+    font: 700 14px "DM Sans", sans-serif;
+    cursor: pointer;
+}
+.ride-tools button:hover { background: #23666a; }
+.ride-tools button:disabled { opacity: .6; cursor: wait; }
+.ride-message { min-height: 20px; margin: 12px 0; color: #315f60; }
+.ride-results { display: grid; gap: 14px; margin-top: 16px; }
+.ride-card {
+    padding: 18px;
+    border: 1px solid #d7e6e3;
+    border-radius: 15px;
+    background: white;
+}
+.ride-card h3 { margin: 0 0 9px; color: #174b50; }
+.ride-card p { margin: 5px 0; color: #52696a; font-size: 14px; }
+.ride-card .ride-card-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 13px; }
+.ride-card .secondary-action { background: #e99c78; color: #173f42; }
+.ride-card .danger-action { background: #a84f43; }
+.subsection-title { margin-top: 32px !important; }
+@media (max-width: 650px) {
+    .ride-tools { padding: 21px 17px; }
+    .ride-form-grid { grid-template-columns: 1fr; }
+}

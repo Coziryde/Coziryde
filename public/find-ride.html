@@ -15,6 +15,7 @@
     <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 
     <link rel="stylesheet" href="map.css">
+    <link rel="stylesheet" href="rides.css">
 </head>
 <body>
 
@@ -95,6 +96,28 @@
             </div>
 
         </section>
+
+        <section class="ride-tools">
+            <h2>Find available rides</h2>
+            <p>Search rides shared by Coziryde drivers.</p>
+            <div class="ride-form-grid">
+                <label>Starting point
+                    <input id="searchPickup" type="text" placeholder="e.g. Kurnool">
+                </label>
+                <label>Destination
+                    <input id="searchDestination" type="text" placeholder="e.g. Hyderabad">
+                </label>
+                <label>Travel date
+                    <input id="searchDate" type="date">
+                </label>
+            </div>
+            <button id="searchRidesBtn" type="button">Search available rides</button>
+            <p id="searchMessage" class="ride-message"></p>
+            <div id="rideResults" class="ride-results"></div>
+            <h2 class="subsection-title">My seat requests</h2>
+            <div id="myRequests" class="ride-results"></div>
+        </section>
+
     </main>
 
     <footer class="map-footer">
@@ -104,6 +127,7 @@
 
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
     <script src="map.js"></script>
+    <script src="rides.js"></script>
 
 </body>
 </html>
