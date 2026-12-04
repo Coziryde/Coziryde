@@ -1,4 +1,7 @@
 node_modules/
 .env
 users.json
+coziryde.db
+coziryde.db-shm
+coziryde.db-wal
 .DS_Store

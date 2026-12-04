@@ -3,53 +3,68 @@ const express = require("express");
 const path = require("path");
 const session = require("express-session");
 const bcrypt = require("bcryptjs");
-const fs = require("fs");
+const crypto = require("crypto");
+
+const database = require("./database");
 
 const app = express();
 const PORT = 3000;
 
-const usersFile = path.join(__dirname, "users.json");
-
-// Read the saved users.
-function getUsers() {
-    if (!fs.existsSync(usersFile)) {
-        fs.writeFileSync(usersFile, "[]");
-    }
-
-    const users = fs.readFileSync(usersFile, "utf8");
-    return JSON.parse(users);
-}
-
-// Save users to the file.
-function saveUsers(users) {
-    fs.writeFileSync(usersFile, JSON.stringify(users, null, 4));
-}
-
-// Allow the server to read form and JSON data.
+// Read form and JSON data.
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
 
-// Keep track of logged-in users.
+// Manage user login sessions.
 app.use(session({
     secret: process.env.SESSION_SECRET || "coziryde-local-development-secret",
     resave: false,
     saveUninitialized: false,
     cookie: {
         httpOnly: true,
+        sameSite: "lax",
         secure: false,
         maxAge: 24 * 60 * 60 * 1000
     }
 }));
 
-// Make website files available.
+// Make the website files available.
 app.use(express.static(path.join(__dirname, "public")));
+
+// Create a fresh session after successful authentication.
+function startUserSession(req, userId) {
+    return new Promise((resolve, reject) => {
+        req.session.regenerate(error => {
+            if (error) {
+                return reject(error);
+            }
+
+            req.session.userId = userId;
+
+            req.session.save(error => {
+                if (error) {
+                    return reject(error);
+                }
+
+                resolve();
+            });
+        });
+    });
+}
 
 // Register a new user.
 app.post("/api/register", async (req, res) => {
     try {
-        const name = req.body.name.trim();
-        const email = req.body.email.trim().toLowerCase();
-        const password = req.body.password;
+        const name = typeof req.body.name === "string"
+            ? req.body.name.trim()
+            : "";
+
+        const email = typeof req.body.email === "string"
+            ? req.body.email.trim().toLowerCase()
+            : "";
+
+        const password = typeof req.body.password === "string"
+            ? req.body.password
+            : "";
 
         if (!name || !email || !password) {
             return res.status(400).json({
@@ -57,15 +72,28 @@ app.post("/api/register", async (req, res) => {
             });
         }
 
-        if (password.length < 8) {
+        if (name.length > 80 || email.length > 254) {
             return res.status(400).json({
-                message: "Password must contain at least 8 characters."
+                message: "Name or email is too long."
             });
         }
 
-        const users = getUsers();
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            return res.status(400).json({
+                message: "Please enter a valid email address."
+            });
+        }
 
-        const existingUser = users.find(user => user.email === email);
+        if (password.length < 8 || password.length > 72) {
+            return res.status(400).json({
+                message: "Password must be between 8 and 72 characters."
+            });
+        }
+
+        const existingUser = await database.get(
+            "SELECT id FROM users WHERE email = ?",
+            [email]
+        );
 
         if (existingUser) {
             return res.status(409).json({
@@ -77,16 +105,24 @@ app.post("/api/register", async (req, res) => {
         const hashedPassword = await bcrypt.hash(password, 10);
 
         const newUser = {
-            id: Date.now().toString(),
+            id: crypto.randomUUID(),
             name: name,
             email: email,
             password: hashedPassword
         };
 
-        users.push(newUser);
-        saveUsers(users);
+        await database.run(
+            `INSERT INTO users (id, name, email, password)
+             VALUES (?, ?, ?, ?)`,
+            [
+                newUser.id,
+                newUser.name,
+                newUser.email,
+                newUser.password
+            ]
+        );
 
-        req.session.userId = newUser.id;
+        await startUserSession(req, newUser.id);
 
         res.status(201).json({
             message: "Account created successfully!",
@@ -94,7 +130,14 @@ app.post("/api/register", async (req, res) => {
         });
 
     } catch (error) {
+        if (error.code === "SQLITE_CONSTRAINT") {
+            return res.status(409).json({
+                message: "This email is already registered."
+            });
+        }
+
         console.error(error);
+
         res.status(500).json({
             message: "Something went wrong. Please try again."
         });
@@ -104,12 +147,24 @@ app.post("/api/register", async (req, res) => {
 // Log in an existing user.
 app.post("/api/login", async (req, res) => {
     try {
-        const email = req.body.email.trim().toLowerCase();
-        const password = req.body.password;
+        const email = typeof req.body.email === "string"
+            ? req.body.email.trim().toLowerCase()
+            : "";
 
-        const users = getUsers();
+        const password = typeof req.body.password === "string"
+            ? req.body.password
+            : "";
 
-        const user = users.find(item => item.email === email);
+        if (!email || !password) {
+            return res.status(400).json({
+                message: "Please enter your email and password."
+            });
+        }
+
+        const user = await database.get(
+            "SELECT * FROM users WHERE email = ?",
+            [email]
+        );
 
         if (!user) {
             return res.status(401).json({
@@ -128,7 +183,7 @@ app.post("/api/login", async (req, res) => {
             });
         }
 
-        req.session.userId = user.id;
+        await startUserSession(req, user.id);
 
         res.json({
             message: "Login successful!",
@@ -137,33 +192,42 @@ app.post("/api/login", async (req, res) => {
 
     } catch (error) {
         console.error(error);
+
         res.status(500).json({
             message: "Something went wrong. Please try again."
         });
     }
 });
 
-// Check whether a user is logged in.
-app.get("/api/me", (req, res) => {
-    if (!req.session.userId) {
-        return res.status(401).json({
-            message: "You are not logged in."
+// Check the current user's login status.
+app.get("/api/me", async (req, res) => {
+    try {
+        if (!req.session.userId) {
+            return res.status(401).json({
+                message: "You are not logged in."
+            });
+        }
+
+        const user = await database.get(
+            "SELECT name, email FROM users WHERE id = ?",
+            [req.session.userId]
+        );
+
+        if (!user) {
+            return res.status(401).json({
+                message: "User account not found."
+            });
+        }
+
+        res.json(user);
+
+    } catch (error) {
+        console.error(error);
+
+        res.status(500).json({
+            message: "Could not load your profile."
         });
     }
-
-    const users = getUsers();
-    const user = users.find(item => item.id === req.session.userId);
-
-    if (!user) {
-        return res.status(401).json({
-            message: "User account not found."
-        });
-    }
-
-    res.json({
-        name: user.name,
-        email: user.email
-    });
 });
 
 // Log out the current user.
@@ -183,7 +247,14 @@ app.post("/api/logout", (req, res) => {
     });
 });
 
-// Start the website.
-app.listen(PORT, () => {
-    console.log(`Coziryde is running at http://localhost:${PORT}`);
-});
+// Initialize the database before starting the website.
+database.initializeDatabase()
+    .then(() => {
+        app.listen(PORT, () => {
+            console.log(`Coziryde is running at http://localhost:${PORT}`);
+        });
+    })
+    .catch(error => {
+        console.error("Database startup failed:", error);
+        process.exit(1);
+    });
