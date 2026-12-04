@@ -1,0 +1,457 @@
+
+/* Colours used throughout the website */
+:root {
+    --ocean: #123f49;
+    --deep-ocean: #0b3039;
+    --seafoam: #dcece5;
+    --cream: #f8f7f1;
+    --sunset: #f2a783;
+    --text: #173b40;
+    --muted: #718589;
+}
+
+/* Basic page setup */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "DM Sans", sans-serif;
+    background: var(--cream);
+    color: var(--text);
+}
+
+/* Navigation bar */
+.navbar {
+    min-height: 82px;
+    padding: 0 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--cream);
+}
+
+.logo {
+    font-family: "Manrope", sans-serif;
+    font-size: 27px;
+    font-weight: 800;
+    color: var(--ocean);
+    text-decoration: none;
+    letter-spacing: -1.5px;
+}
+
+.logo span {
+    color: #e99c78;
+}
+
+.navbar nav {
+    display: flex;
+    gap: 38px;
+}
+
+.navbar nav a,
+.login-btn {
+    color: #53696c;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 600;
+    transition: color 0.3s;
+}
+
+.navbar nav a:hover,
+.login-btn:hover {
+    color: var(--sunset);
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.signup-btn {
+    padding: 12px 23px;
+    background: var(--ocean);
+    color: white;
+    border-radius: 30px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.signup-btn:hover {
+    background: var(--deep-ocean);
+    transform: translateY(-2px);
+}
+
+/* Main hero section */
+.hero {
+    min-height: 610px;
+    padding: 85px 10%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 60px;
+    position: relative;
+    overflow: hidden;
+    background:
+        radial-gradient(circle at 80% 15%, rgba(242, 167, 131, 0.28), transparent 28%),
+        linear-gradient(120deg, #dcece5 0%, #c4ded8 48%, #e9d9c9 100%);
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    width: 420px;
+    height: 420px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.17);
+    right: -100px;
+    bottom: -220px;
+}
+
+.hero-content {
+    max-width: 570px;
+    position: relative;
+    z-index: 1;
+}
+
+.eyebrow {
+    display: inline-block;
+    color: #b7795e;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    margin-bottom: 23px;
+}
+
+.hero h1 {
+    font-family: "Manrope", sans-serif;
+    font-size: clamp(48px, 6vw, 76px);
+    line-height: 1.08;
+    letter-spacing: -4px;
+    color: var(--deep-ocean);
+    font-weight: 800;
+}
+
+.hero h1 span {
+    color: #d98769;
+}
+
+.hero-content > p {
+    max-width: 440px;
+    margin-top: 25px;
+    color: #536d6d;
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 15px;
+    margin-top: 35px;
+    flex-wrap: wrap;
+}
+
+.primary-btn,
+.secondary-btn {
+    padding: 15px 25px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+    transition: 0.3s;
+}
+
+.primary-btn {
+    background: var(--ocean);
+    color: white;
+}
+
+.primary-btn span {
+    margin-left: 15px;
+}
+
+.primary-btn:hover {
+    background: var(--deep-ocean);
+    transform: translateY(-3px);
+}
+
+.secondary-btn {
+    color: var(--ocean);
+    border: 1px solid rgba(18, 63, 73, 0.3);
+}
+
+.secondary-btn:hover {
+    background: rgba(255, 255, 255, 0.4);
+}
+
+.hero-note {
+    margin-top: 35px;
+    color: #637a78;
+    font-size: 12px;
+}
+
+.note-dot {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    background: #d98769;
+    border-radius: 50%;
+    margin-right: 8px;
+}
+
+/* Small journey information card */
+.hero-card {
+    width: 340px;
+    min-width: 280px;
+    padding: 28px;
+    background: rgba(255, 255, 255, 0.78);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 22px;
+    box-shadow: 0 25px 65px rgba(18, 63, 73, 0.12);
+    position: relative;
+    z-index: 1;
+    backdrop-filter: blur(12px);
+}
+
+.card-top,
+.card-bottom {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.card-top {
+    color: #849795;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.card-icon {
+    font-size: 25px;
+    color: #d98769;
+}
+
+.journey {
+    margin: 38px 0;
+}
+
+.journey-point {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.point-dot {
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    flex-shrink: 0;
+}
+
+.point-dot.start {
+    background: #4d9985;
+    box-shadow: 0 0 0 5px #dcece5;
+}
+
+.point-dot.end {
+    background: #df9272;
+    box-shadow: 0 0 0 5px #f8e5dc;
+}
+
+.journey-point small {
+    display: block;
+    font-size: 9px;
+    color: #93a3a0;
+    letter-spacing: 1.5px;
+    margin-bottom: 5px;
+}
+
+.journey-point strong {
+    font-size: 15px;
+    color: var(--ocean);
+}
+
+.journey-line {
+    height: 40px;
+    border-left: 1px dashed #a8c4bb;
+    margin: 7px 0 7px 6px;
+}
+
+.card-bottom {
+    padding-top: 20px;
+    border-top: 1px solid #e8eeea;
+    color: #718582;
+    font-size: 11px;
+}
+
+.card-bottom span:last-child {
+    color: #d98769;
+    font-size: 18px;
+}
+
+/* Intro section */
+.intro {
+    padding: 100px 20px 60px;
+    text-align: center;
+}
+
+.intro h2 {
+    font-family: "Manrope", sans-serif;
+    font-size: clamp(28px, 4vw, 42px);
+    line-height: 1.35;
+    letter-spacing: -1.5px;
+    color: var(--deep-ocean);
+}
+
+.intro h2 span {
+    color: #d98769;
+}
+
+.intro p {
+    max-width: 600px;
+    margin: 22px auto 0;
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+/* Three feature cards */
+.features {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+    padding: 35px 10% 100px;
+}
+
+.feature {
+    padding: 35px 28px;
+    background: white;
+    border: 1px solid #edf0e9;
+    border-radius: 18px;
+    transition: 0.3s;
+}
+
+.feature:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 15px 35px rgba(18, 63, 73, 0.08);
+}
+
+.feature-icon {
+    display: inline-flex;
+    width: 48px;
+    height: 48px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 15px;
+    background: var(--seafoam);
+    color: var(--ocean);
+    font-size: 23px;
+}
+
+.feature h3 {
+    margin-top: 23px;
+    color: var(--ocean);
+    font-family: "Manrope", sans-serif;
+    font-size: 18px;
+}
+
+.feature p {
+    margin-top: 12px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+/* Footer */
+footer {
+    padding: 40px 10%;
+    background: var(--deep-ocean);
+    color: #c0d3ce;
+    text-align: center;
+}
+
+footer .logo {
+    color: white;
+}
+
+footer p {
+    margin: 12px 0;
+    font-size: 13px;
+}
+
+footer small {
+    display: block;
+    margin-top: 25px;
+    color: #91aaa5;
+    font-size: 11px;
+}
+
+/* Layout adjustments for phones and tablets */
+@media (max-width: 800px) {
+    .navbar {
+        padding: 20px 6%;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .navbar nav {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        gap: 25px;
+    }
+
+    .hero {
+        padding: 65px 7%;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .hero-card {
+        width: 100%;
+        max-width: 400px;
+        align-self: center;
+    }
+
+    .features {
+        grid-template-columns: 1fr;
+        padding-left: 7%;
+        padding-right: 7%;
+    }
+}
+
+@media (max-width: 450px) {
+    .nav-actions {
+        gap: 12px;
+    }
+
+    .signup-btn {
+        padding: 10px 15px;
+    }
+
+    .hero h1 {
+        letter-spacing: -2px;
+    }
+
+    .hero-actions {
+        flex-direction: column;
+    }
+
+    .hero-actions a {
+        text-align: center;
+    }
+
+    .intro {
+        padding-top: 70px;
+    }
+}
