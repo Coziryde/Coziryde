@@ -73,3 +73,15 @@
     .ride-tools { padding: 21px 17px; }
     .ride-form-grid { grid-template-columns: 1fr; }
 }
+
+
+/* Matching Engine results */
+.match-score {
+    display: inline-block;
+    margin: 8px 0;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: #e7f4ef;
+    color: #174f52;
+    font-weight: 700;
+}

@@ -344,6 +344,83 @@ app.get("/api/rides", async (req, res) => {
     }
 });
 
+// Match available rides with a passenger's requested journey.
+app.get("/api/matches", async (req, res) => {
+    try {
+        const pickup = typeof req.query.pickup === "string" ? req.query.pickup.trim() : "";
+        const destination = typeof req.query.destination === "string" ? req.query.destination.trim() : "";
+        const travelDate = typeof req.query.date === "string" ? req.query.date : "";
+        const seatsNeeded = req.query.seats === undefined ? 1 : Number(req.query.seats);
+
+        if (!pickup || !destination) {
+            return res.status(400).json({ message: "Enter both pickup and destination to find matches." });
+        }
+        if (pickup.length > 180 || destination.length > 180 || pickup.toLowerCase() === destination.toLowerCase()) {
+            return res.status(400).json({ message: "Enter two different valid locations." });
+        }
+        if (!Number.isInteger(seatsNeeded) || seatsNeeded < 1 || seatsNeeded > 8) {
+            return res.status(400).json({ message: "Choose between 1 and 8 seats." });
+        }
+
+        const rides = await database.all(
+            `SELECT rides.id, rides.pickup, rides.destination, rides.travel_date,
+                    rides.travel_time, rides.available_seats, rides.price_per_seat,
+                    rides.distance_km, rides.duration_minutes, rides.notes,
+                    users.name AS driver_name
+             FROM rides
+             JOIN users ON users.id = rides.driver_id
+             WHERE rides.status = 'open' AND rides.available_seats >= ?
+               AND rides.travel_date >= ?
+             ORDER BY rides.travel_date ASC, rides.travel_time ASC
+             LIMIT 200`,
+            [seatsNeeded, travelDate || new Date().toISOString().slice(0, 10)]
+        );
+
+        function locationScore(requested, offered) {
+            const first = requested.toLowerCase().replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
+            const second = offered.toLowerCase().replace(/[^a-z0-9 ]/g, " ").replace(/\s+/g, " ").trim();
+            if (first === second) return 40;
+            if (first.includes(second) || second.includes(first)) return 32;
+
+            const firstWords = new Set(first.split(" ").filter(word => word.length > 2));
+            const secondWords = new Set(second.split(" ").filter(word => word.length > 2));
+            const commonWords = [...firstWords].filter(word => secondWords.has(word)).length;
+            const totalWords = Math.max(firstWords.size, secondWords.size, 1);
+            return Math.round((commonWords / totalWords) * 24);
+        }
+
+        const matches = rides.map(ride => {
+            const pickupPoints = locationScore(pickup, ride.pickup);
+            const destinationPoints = locationScore(destination, ride.destination);
+            const datePoints = !travelDate || ride.travel_date === travelDate ? 15 : 0;
+            const seatPoints = ride.available_seats >= seatsNeeded ? 5 : 0;
+            const score = pickupPoints + destinationPoints + datePoints + seatPoints;
+            const reasons = [];
+
+            if (pickupPoints >= 32) reasons.push("Pickup matches");
+            else if (pickupPoints > 0) reasons.push("Pickup is similar");
+            if (destinationPoints >= 32) reasons.push("Destination matches");
+            else if (destinationPoints > 0) reasons.push("Destination is similar");
+            if (datePoints === 15) reasons.push("Date matches");
+            if (seatPoints === 5) reasons.push("Enough seats");
+
+            return {
+                ...ride,
+                match_score: score,
+                match_reasons: reasons
+            };
+        }).filter(ride => ride.match_score >= 45)
+          .sort((a, b) => b.match_score - a.match_score ||
+              a.travel_date.localeCompare(b.travel_date) ||
+              a.travel_time.localeCompare(b.travel_time));
+
+        res.json(matches.slice(0, 50));
+    } catch (error) {
+        console.error("Matching engine error:", error);
+        res.status(500).json({ message: "Could not find matching rides." });
+    }
+});
+
 // Request seats on another driver's ride.
 app.post("/api/rides/:rideId/requests", requireLogin, async (req, res) => {
     try {

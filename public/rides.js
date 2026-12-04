@@ -28,6 +28,19 @@ function makeRideCard(ride, type) {
     heading.textContent = ride.pickup + " → " + ride.destination;
     card.appendChild(heading);
 
+    if (type === "search" && Number.isFinite(Number(ride.match_score))) {
+        const match = document.createElement("p");
+        match.className = "match-score";
+        match.textContent = "Match score: " + ride.match_score + "%";
+        card.appendChild(match);
+
+        if (Array.isArray(ride.match_reasons) && ride.match_reasons.length) {
+            const reasons = document.createElement("p");
+            reasons.textContent = "Why this matches: " + ride.match_reasons.join(" • ");
+            card.appendChild(reasons);
+        }
+    }
+
     const details = [
         "Driver: " + (ride.driver_name || "You"),
         "Date: " + ride.travel_date,
@@ -161,22 +174,33 @@ async function searchRides() {
     const pickup = document.getElementById("searchPickup").value.trim();
     const destination = document.getElementById("searchDestination").value.trim();
     const date = document.getElementById("searchDate").value;
+    const seats = Number(document.getElementById("searchSeats").value || 1);
 
-    if (pickup) query.set("pickup", pickup);
-    if (destination) query.set("destination", destination);
+    if (!pickup || !destination) {
+        message.textContent = "Please enter both your starting point and destination.";
+        return;
+    }
+    if (!Number.isInteger(seats) || seats < 1 || seats > 8) {
+        message.textContent = "Please choose between 1 and 8 seats.";
+        return;
+    }
+
+    query.set("pickup", pickup);
+    query.set("destination", destination);
     if (date) query.set("date", date);
+    query.set("seats", String(seats));
 
-    message.textContent = "Searching available rides...";
+    message.textContent = "Finding and ranking your best ride matches...";
     results.replaceChildren();
 
     try {
-        const rides = await apiRequest("/api/rides?" + query.toString());
+        const rides = await apiRequest("/api/matches?" + query.toString());
         if (rides.length === 0) {
-            message.textContent = "No rides found. Try another route or date.";
+            message.textContent = "No close matches found. Try a nearby location, another date or fewer seats.";
             return;
         }
 
-        message.textContent = rides.length + " ride(s) found.";
+        message.textContent = rides.length + " matching ride(s) found. Best matches are shown first.";
         rides.forEach(function(ride) {
             results.appendChild(makeRideCard(ride, "search"));
         });

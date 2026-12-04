@@ -110,8 +110,12 @@
                 <label>Travel date
                     <input id="searchDate" type="date">
                 </label>
+                <label>Seats needed
+                    <input id="searchSeats" type="number" min="1" max="8" value="1">
+                </label>
             </div>
-            <button id="searchRidesBtn" type="button">Search available rides</button>
+            <button id="searchRidesBtn" type="button">Find my best matches</button>
+            <p class="ride-message">We'll rank available rides by route, date and seats. You choose which driver to contact.</p>
             <p id="searchMessage" class="ride-message"></p>
             <div id="rideResults" class="ride-results"></div>
             <h2 class="subsection-title">My seat requests</h2>
