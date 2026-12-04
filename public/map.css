@@ -1,13 +1,5 @@
 
-/* Colours matching the main Coziryde website */
-:root {
-    --ocean: #123f49;
-    --deep-ocean: #0b3039;
-    --seafoam: #dcece5;
-    --cream: #f8f7f1;
-    --sunset: #e99c78;
-    --muted: #718589;
-}
+/* COZIRYDE - MAP PAGES */
 
 * {
     margin: 0;
@@ -16,293 +8,227 @@
 }
 
 body {
-    font-family: "DM Sans", sans-serif;
-    background: var(--cream);
-    color: var(--ocean);
+    font-family: "DM Sans", Arial, sans-serif;
+    min-height: 100vh;
+    color: #174b50;
+    background:
+        linear-gradient(rgba(235, 248, 245, 0.48), rgba(235, 248, 245, 0.58)),
+        url("bg.png") center center / cover fixed no-repeat;
 }
 
 /* Navigation */
-.map-navbar {
-    min-height: 80px;
-    padding: 0 8%;
+
+.top-bar {
     display: flex;
-    align-items: center;
     justify-content: space-between;
-    background: var(--cream);
+    align-items: center;
+    padding: 22px 8%;
 }
 
 .logo {
-    font-family: "Manrope", sans-serif;
+    color: #174b50;
     font-size: 27px;
     font-weight: 800;
-    letter-spacing: -1.5px;
-    color: var(--ocean);
     text-decoration: none;
 }
 
 .logo span {
-    color: var(--sunset);
+    color: #e99c78;
 }
 
-.map-navbar nav {
+.nav-links {
     display: flex;
-    gap: 30px;
+    gap: 25px;
 }
 
-.map-navbar nav a {
-    color: #53696c;
+.nav-links a {
+    color: #174b50;
     text-decoration: none;
-    font-size: 14px;
     font-weight: 600;
+    transition: 0.3s;
 }
 
-.map-navbar nav a:hover,
-.map-navbar nav a.active {
-    color: var(--sunset);
+.nav-links a:hover {
+    color: #d98562;
 }
 
-/* Main content */
-.map-page {
-    min-height: 80vh;
-    padding: 65px 10% 90px;
-    background:
-        radial-gradient(circle at 90% 5%, rgba(242, 167, 131, 0.22), transparent 28%),
-        linear-gradient(135deg, #e4f0e9, #f8f7f1);
-}
+/* Page heading */
 
 .page-heading {
     text-align: center;
-    margin-bottom: 35px;
-}
-
-.small-heading {
-    color: #b7795e;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 2px;
-    margin-bottom: 15px;
+    padding: 35px 20px 25px;
 }
 
 .page-heading h1 {
-    font-family: "Manrope", sans-serif;
-    font-size: clamp(30px, 5vw, 48px);
-    line-height: 1.2;
-    color: var(--deep-ocean);
+    color: #174b50;
+    font-size: 38px;
+    margin-bottom: 12px;
 }
 
-.page-heading h1 span {
-    color: var(--sunset);
-}
-
-.page-heading > p:last-child {
-    color: var(--muted);
-    margin-top: 13px;
+.page-heading p {
+    color: #536f70;
     line-height: 1.7;
-    font-size: 14px;
 }
 
-/* Location search card */
-.ride-search-card {
+/* Location input card */
+
+.location-card {
+    width: 90%;
     max-width: 900px;
-    margin: 0 auto 35px;
+    margin: 15px auto 30px;
     padding: 30px;
-    background: white;
+    background: rgba(255, 255, 255, 0.82);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.7);
     border-radius: 18px;
-    box-shadow: 0 12px 35px rgba(18, 63, 73, 0.08);
+    box-shadow: 0 12px 35px rgba(23, 75, 80, 0.1);
 }
 
-.location-inputs {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 20px;
-}
-
-.input-group label {
+.location-card label {
     display: block;
-    margin-bottom: 9px;
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--ocean);
+    margin-bottom: 8px;
+    color: #174b50;
+    font-weight: 600;
 }
 
-.input-group input {
+.location-card input {
     width: 100%;
     padding: 14px;
-    border: 1px solid #dce6e1;
+    margin-bottom: 20px;
+    border: 1px solid #d4e3df;
     border-radius: 9px;
+    font-size: 15px;
+    color: #174b50;
+    background: rgba(255, 255, 255, 0.9);
     outline: none;
-    font-family: inherit;
-    font-size: 14px;
 }
 
-.input-group input:focus {
-    border-color: #4d9985;
-    box-shadow: 0 0 0 3px rgba(77, 153, 133, 0.1);
+.location-card input:focus {
+    border-color: #328b85;
+    box-shadow: 0 0 0 3px rgba(50, 139, 133, 0.1);
 }
+
+.location-card input::placeholder {
+    color: #98aaa7;
+}
+
+/* Route button */
 
 #findRouteBtn {
-    margin-top: 22px;
-    padding: 14px 25px;
-    border: none;
-    border-radius: 30px;
-    background: var(--ocean);
+    width: 100%;
+    padding: 15px;
+    background: #174b50;
     color: white;
-    font-family: inherit;
-    font-size: 14px;
+    border: none;
+    border-radius: 9px;
+    font-size: 16px;
     font-weight: 700;
     cursor: pointer;
     transition: 0.3s;
 }
 
 #findRouteBtn:hover {
-    background: var(--deep-ocean);
-    transform: translateY(-2px);
+    background: #28696b;
 }
 
 #findRouteBtn:disabled {
     opacity: 0.6;
     cursor: not-allowed;
-    transform: none;
 }
 
-.route-message {
-    margin-top: 15px;
-    color: var(--muted);
-    font-size: 13px;
+/* Route message */
+
+#routeMessage {
+    margin-top: 16px;
+    color: #b16d50;
+    font-size: 14px;
     line-height: 1.6;
 }
 
-/* Map area */
-.map-section {
-    max-width: 1100px;
-    margin: auto;
-}
-
-.map-heading {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 18px;
-    gap: 15px;
-}
-
-.map-heading h2 {
-    font-family: "Manrope", sans-serif;
-    font-size: 22px;
-}
-
-.map-heading p {
-    margin-top: 5px;
-    color: var(--muted);
-    font-size: 13px;
-}
-
-.map-label {
-    padding: 9px 14px;
-    background: var(--seafoam);
-    color: var(--ocean);
-    border-radius: 20px;
-    font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 1px;
-}
+/* Map */
 
 #map {
-    width: 100%;
+    width: 90%;
+    max-width: 1100px;
     height: 450px;
+    margin: 25px auto;
+    border: 5px solid rgba(255, 255, 255, 0.9);
     border-radius: 16px;
-    border: 1px solid #dce6e1;
+    box-shadow: 0 12px 35px rgba(23, 75, 80, 0.12);
     z-index: 1;
 }
 
-/* Distance and time information */
+/* Route details */
+
 .route-details {
+    width: 90%;
+    max-width: 900px;
+    margin: 25px auto 45px;
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 20px;
-    margin-top: 20px;
 }
 
 .route-detail {
     padding: 22px;
-    background: white;
-    border: 1px solid #edf0e9;
-    border-radius: 13px;
+    background: rgba(255, 255, 255, 0.82);
+    backdrop-filter: blur(12px);
+    border-radius: 14px;
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(23, 75, 80, 0.07);
 }
 
-.route-detail span {
-    display: block;
-    color: var(--muted);
-    font-size: 12px;
-    margin-bottom: 8px;
+.route-detail h3 {
+    color: #718486;
+    font-size: 14px;
+    margin-bottom: 10px;
 }
 
-.route-detail strong {
-    font-family: "Manrope", sans-serif;
-    font-size: 22px;
-    color: var(--ocean);
+.route-detail p {
+    color: #174b50;
+    font-size: 25px;
+    font-weight: 700;
 }
 
 /* Footer */
-.map-footer {
-    padding: 35px 10%;
+
+footer {
     text-align: center;
-    background: var(--deep-ocean);
-    color: #c0d3ce;
+    padding: 25px;
+    color: #174b50;
+    background: rgba(235, 248, 245, 0.65);
 }
 
-.map-footer .logo {
-    color: white;
-}
+/* Responsive */
 
-.map-footer p {
-    margin-top: 10px;
-    font-size: 13px;
-}
-
-/* Mobile screen adjustments */
-@media (max-width: 700px) {
-    .map-navbar {
-        padding: 20px 6%;
+@media (max-width: 650px) {
+    .top-bar {
+        padding: 18px 5%;
         flex-wrap: wrap;
-        gap: 18px;
+        gap: 15px;
     }
 
-    .map-navbar nav {
-        width: 100%;
-        justify-content: center;
-        gap: 18px;
-        flex-wrap: wrap;
+    .nav-links {
+        gap: 13px;
     }
 
-    .map-page {
-        padding: 45px 6% 65px;
+    .nav-links a {
+        font-size: 14px;
     }
 
-    .ride-search-card {
+    .page-heading h1 {
+        font-size: 30px;
+    }
+
+    .location-card {
         padding: 22px;
-    }
-
-    .location-inputs {
-        grid-template-columns: 1fr;
     }
 
     #map {
         height: 350px;
     }
-}
-
-@media (max-width: 420px) {
-    .map-heading {
-        align-items: flex-start;
-        flex-direction: column;
-    }
 
     .route-details {
         grid-template-columns: 1fr;
-    }
-
-    #findRouteBtn {
-        width: 100%;
     }
 }

@@ -1,4 +1,6 @@
 
+/* COZIRYDE - LOGIN AND REGISTRATION */
+
 * {
     margin: 0;
     padding: 0;
@@ -6,11 +8,15 @@
 }
 
 body {
-    font-family: Arial, sans-serif;
-    background: #edf5f3;
+    font-family: "DM Sans", Arial, sans-serif;
     color: #174b50;
     min-height: 100vh;
+    background:
+        linear-gradient(rgba(242, 235, 248, 0.48), rgba(235, 248, 245, 0.58)),
+        url("bg.png") center center / cover fixed no-repeat;
 }
+
+/* Navigation */
 
 .top-bar {
     display: flex;
@@ -22,7 +28,7 @@ body {
 .logo {
     color: #174b50;
     font-size: 27px;
-    font-weight: bold;
+    font-weight: 800;
     text-decoration: none;
 }
 
@@ -33,42 +39,64 @@ body {
 .home-link {
     color: #174b50;
     text-decoration: none;
+    font-weight: 600;
 }
+
+.home-link:hover {
+    color: #d98562;
+}
+
+/* Main layout */
 
 .auth-container {
     width: 90%;
-    max-width: 1050px;
-    margin: 45px auto;
+    max-width: 1250px;
+    min-height: 75vh;
+    margin: 30px auto;
     display: grid;
     grid-template-columns: 1fr 1fr;
     align-items: center;
-    gap: 50px;
+    gap: 60px;
+}
+
+/* Welcome section */
+
+.welcome-section {
+    padding: 20px;
 }
 
 .welcome-section h1 {
-    font-size: 43px;
+    font-size: clamp(35px, 5vw, 55px);
     line-height: 1.2;
-    margin: 18px 0;
+    margin: 20px 0;
+    color: #174b50;
 }
 
 .welcome-section p {
-    line-height: 1.7;
+    line-height: 1.8;
     color: #607b7c;
+    font-size: 17px;
 }
 
 .small-heading {
     color: #d78b68 !important;
-    font-size: 12px;
-    font-weight: bold;
+    font-size: 13px !important;
+    font-weight: 800;
     letter-spacing: 2px;
 }
 
+/* Authentication card */
+
 .auth-card {
-    background: white;
-    padding: 35px;
-    border-radius: 18px;
-    box-shadow: 0 12px 35px rgba(23, 75, 80, 0.08);
+    background: rgba(255, 255, 255, 0.86);
+    backdrop-filter: blur(16px);
+    padding: 42px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    box-shadow: 0 15px 40px rgba(23, 75, 80, 0.12);
 }
+
+/* Tabs */
 
 .tabs {
     display: flex;
@@ -78,12 +106,15 @@ body {
 
 .tabs button {
     flex: 1;
-    padding: 12px;
+    padding: 13px;
     border: none;
     background: #edf5f3;
     color: #174b50;
-    border-radius: 8px;
+    border-radius: 9px;
     cursor: pointer;
+    font-size: 15px;
+    font-weight: 600;
+    transition: 0.3s;
 }
 
 .tabs button.active {
@@ -91,80 +122,143 @@ body {
     color: white;
 }
 
+/* Form */
+
 .auth-card h2 {
-    margin-bottom: 8px;
+    color: #174b50;
+    font-size: 25px;
+    margin-bottom: 10px;
 }
 
 .auth-card form p {
     color: #718486;
     margin-bottom: 22px;
+    line-height: 1.6;
 }
 
 .auth-card label {
     display: block;
-    margin: 15px 0 7px;
+    margin: 17px 0 8px;
     font-size: 14px;
+    font-weight: 600;
+    color: #174b50;
 }
 
 .auth-card input {
     width: 100%;
-    padding: 13px;
+    padding: 14px;
     border: 1px solid #d8e3e0;
-    border-radius: 8px;
+    border-radius: 9px;
     outline: none;
+    font-size: 15px;
+    background: rgba(255, 255, 255, 0.95);
+    color: #174b50;
+    transition: 0.3s;
 }
 
 .auth-card input:focus {
     border-color: #328b85;
+    box-shadow: 0 0 0 3px rgba(50, 139, 133, 0.1);
 }
+
+.auth-card input::placeholder {
+    color: #9aadaa;
+}
+
+/* Submit button */
 
 .submit-btn {
     width: 100%;
-    padding: 14px;
-    margin-top: 22px;
+    padding: 15px;
+    margin-top: 24px;
     border: none;
-    border-radius: 8px;
+    border-radius: 9px;
     background: #174b50;
     color: white;
-    font-size: 15px;
+    font-size: 16px;
+    font-weight: 700;
     cursor: pointer;
+    transition: 0.3s;
 }
 
 .submit-btn:hover {
-    background: #24676b;
+    background: #28696b;
+    transform: translateY(-2px);
 }
+
+/* Messages */
 
 #message {
     margin-top: 18px;
     font-size: 14px;
     color: #b45b45;
+    line-height: 1.5;
 }
 
-.hidden {
-    display: none;
-}
+/* User profile */
 
 #profile {
     margin-top: 15px;
     line-height: 1.8;
 }
 
+#profile h2 {
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
 #profileEmail {
     color: #718486;
 }
 
-@media (max-width: 750px) {
+#profile p {
+    margin-bottom: 5px;
+}
+
+/* Hide unused sections */
+
+.hidden {
+    display: none !important;
+}
+
+/* Responsive */
+
+@media (max-width: 800px) {
     .auth-container {
         grid-template-columns: 1fr;
         gap: 25px;
         margin-top: 20px;
     }
 
+    .welcome-section {
+        text-align: center;
+    }
+
     .welcome-section h1 {
-        font-size: 32px;
+        font-size: 36px;
     }
 
     .auth-card {
-        padding: 25px;
+        max-width: 550px;
+        width: 100%;
+        margin: auto;
+    }
+}
+
+@media (max-width: 500px) {
+    .top-bar {
+        padding: 18px 5%;
+    }
+
+    .auth-container {
+        width: 92%;
+    }
+
+    .welcome-section h1 {
+        font-size: 30px;
+    }
+
+    .auth-card {
+        padding: 25px 20px;
     }
 }
